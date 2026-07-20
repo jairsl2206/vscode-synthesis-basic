@@ -1,0 +1,499 @@
+{
+    "Log STSERR": {
+        "scope": "synthesisBasic",
+        "prefix": "log",
+        "body": [
+            "call STSERR.logger(INFO, \"[JSL] - ${1:mensaje}\")"
+        ],
+        "description": "Snippet para insertar un logger STSERR"
+    },
+    "Subroutine": {
+        "scope": "synthesisBasic",
+        "prefix": ["sub", "sub ", "subr"],
+        "body": [
+            "sub ${1:name}",
+            "",
+            "exit.rtn:",
+            "   exit sub",
+            "",
+            "err.rtn:",
+            "   call STSERR.cat.logger( ERROR.LEVEL, LOG.${2:ROUT}, \"${1:name} - Error: \" + ?STSFUNC.errn$( errn ) + \" linea: \" + str$( errl ) )",
+            "   resume exit.rtn",
+            "",
+            "end sub"
+        ],
+        "description": "Crear una subrutina con manejo de errores"
+    },
+    "Subroutine Public": {
+        "scope": "synthesisBasic",
+        "prefix": ["subp", "sub pub"],
+        "body": [
+            "sub ${1:name}                                                   public",
+            "",
+            "exit.rtn:",
+            "   exit sub",
+            "",
+            "err.rtn:",
+            "   call STSERR.cat.logger( ERROR.LEVEL, LOG.${2:ROUT}, \"${1:name} - Error: \" + ?STSFUNC.errn$( errn ) + \" linea: \" + str$( errl ) )",
+            "   resume exit.rtn",
+            "",
+            "end sub"
+        ],
+        "description": "Crear una subrutina pública con manejo de errores"
+    },
+    "Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["func", "function"],
+        "body": [
+            "function ${1:name}(${2:params})                                        public",
+            "${3:type} ${1:name}",
+            "${4}",
+            "exit.rtn:",
+            "   exit function",
+            "",
+            "err.rtn:",
+            "   resume exit.rtn",
+            "",
+            "fend"
+        ],
+        "description": "Crear una función pública"
+    },
+    "Def Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["def", "def "],
+        "body": [
+            "def ?${1:name}(${2:params})",
+            "${3:type} ?${1:name}",
+            "${4}",
+            "fend"
+        ],
+        "description": "Crear una función def"
+    },
+    "Include": {
+        "scope": "synthesisBasic",
+        "prefix": ["inc", "incl", "%inc", "%include"],
+        "body": [
+            "%include ${1:file.j86}"
+        ],
+        "description": "Insertar directiva %include"
+    },
+    "Environ": {
+        "scope": "synthesisBasic",
+        "prefix": ["env", "%env", "%environ"],
+        "body": [
+            "%environ ${1|T,C|}"
+        ],
+        "description": "Directiva %environ T o C"
+    },
+    "Open File": {
+        "scope": "synthesisBasic",
+        "prefix": ["open", "open "],
+        "body": [
+            "open \"${1:filename}\" as ${2:1}"
+        ],
+        "description": "Abrir archivo secuencial"
+    },
+    "Create File": {
+        "scope": "synthesisBasic",
+        "prefix": ["create", "create "],
+        "body": [
+            "create \"${1:filename}\" as ${2:1}"
+        ],
+        "description": "Crear archivo secuencial"
+    },
+    "Close File": {
+        "scope": "synthesisBasic",
+        "prefix": ["close", "close "],
+        "body": [
+            "close ${1:1}"
+        ],
+        "description": "Cerrar sesión I/O"
+    },
+    "Write File": {
+        "scope": "synthesisBasic",
+        "prefix": ["write", "write#", "write #"],
+        "body": [
+            "write #${1:1}; ${2:data}"
+        ],
+        "description": "Escribir en archivo secuencial"
+    },
+    "Read File": {
+        "scope": "synthesisBasic",
+        "prefix": ["read", "read#", "read #"],
+        "body": [
+            "read #${1:1}; ${2:var}"
+        ],
+        "description": "Leer de archivo secuencial"
+    },
+    "Read Line": {
+        "scope": "synthesisBasic",
+        "prefix": ["readline", "read line"],
+        "body": [
+            "read #${1:1} line ${2:line$}"
+        ],
+        "description": "Leer línea completa de archivo"
+    },
+    "If End File": {
+        "scope": "synthesisBasic",
+        "prefix": ["ifend", "if end", "eof"],
+        "body": [
+            "if end #${1:1} then ${2:label}"
+        ],
+        "description": "Detección de fin de archivo (EOF)"
+    },
+    "If Block": {
+        "scope": "synthesisBasic",
+        "prefix": ["if", "if ", "ifb"],
+        "body": [
+            "if ${1:condition} then begin",
+            "   ${2}",
+            "endif"
+        ],
+        "description": "Bloque if/then/begin/endif"
+    },
+    "If Else": {
+        "scope": "synthesisBasic",
+        "prefix": ["ife", "ifel", "ife "],
+        "body": [
+            "if ${1:condition} then begin",
+            "   ${2}",
+            "endif else begin",
+            "   ${3}",
+            "endif"
+        ],
+        "description": "Bloque if/else"
+    },
+    "If Inline": {
+        "scope": "synthesisBasic",
+        "prefix": ["ifi", "ifin"],
+        "body": [
+            "if ${1:condition} then ${2:statement}"
+        ],
+        "description": "If en una sola línea"
+    },
+    "If Not": {
+        "scope": "synthesisBasic",
+        "prefix": ["ifn", "ifnot"],
+        "body": [
+            "if not(${1:condition}) then begin",
+            "   ${2}",
+            "endif"
+        ],
+        "description": "Bloque if not"
+    },
+    "If Else If": {
+        "scope": "synthesisBasic",
+        "prefix": ["ifeif", "ifelif"],
+        "body": [
+            "if ${1:condition} then begin",
+            "   ${2}",
+            "endif else \\ ",
+            "if ${3:condition} then begin",
+            "   ${4}",
+            "endif else begin",
+            "   ${5}",
+            "endif"
+        ],
+        "description": "Bloque if/else if/else"
+    },
+    "For Loop": {
+        "scope": "synthesisBasic",
+        "prefix": ["for", "for "],
+        "body": [
+            "for ${1:i} = ${2:1} to ${3:count}",
+            "   ${4}",
+            "next ${1:i}"
+        ],
+        "description": "Bucle for/next"
+    },
+    "For Loop Down": {
+        "scope": "synthesisBasic",
+        "prefix": ["ford", "fordown"],
+        "body": [
+            "for ${1:i} = ${2:count} to ${3:1} step -1",
+            "   ${4}",
+            "next ${1:i}"
+        ],
+        "description": "Bucle for/next descendente"
+    },
+    "While Loop": {
+        "scope": "synthesisBasic",
+        "prefix": ["while", "while "],
+        "body": [
+            "while ${1:condition}",
+            "   ${2}",
+            "wend"
+        ],
+        "description": "Bucle while/wend"
+    },
+    "On Error": {
+        "scope": "synthesisBasic",
+        "prefix": ["onerr", "on err", "onerror"],
+        "body": [
+            "on error goto err.rtn"
+        ],
+        "description": "Manejo de errores on error goto"
+    },
+    "Exit Sub Block": {
+        "scope": "synthesisBasic",
+        "prefix": ["exitsub", "exit.sub", "exitrtn"],
+        "body": [
+            "exit.rtn:",
+            "   exit sub",
+            "",
+            "err.rtn:",
+            "   call STSERR.cat.logger( ERROR.LEVEL, LOG.${1:ROUT}, \"Error: \" + ?STSFUNC.errn$( errn ) + \" linea: \" + str$( errl ) )",
+            "   resume exit.rtn"
+        ],
+        "description": "Bloque de salida con manejo de errores"
+    },
+    "Exit Function Block": {
+        "scope": "synthesisBasic",
+        "prefix": ["exitfunc", "exit.func"],
+        "body": [
+            "exit.rtn:",
+            "   exit function",
+            "",
+            "err.rtn:",
+            "   resume exit.rtn"
+        ],
+        "description": "Bloque de salida para función"
+    },
+    "Call Statement": {
+        "scope": "synthesisBasic",
+        "prefix": ["call", "call "],
+        "body": [
+            "call ${1:procedure}(${2:params})"
+        ],
+        "description": "Llamar a una subrutina"
+    },
+    "Dim Array String": {
+        "scope": "synthesisBasic",
+        "prefix": ["dims", "dim s"],
+        "body": [
+            "dim ${1:array}$( ${2:size} )"
+        ],
+        "description": "Declarar un array de strings"
+    },
+    "Dim Array Integer": {
+        "scope": "synthesisBasic",
+        "prefix": ["dimi", "dim i"],
+        "body": [
+            "dim ${1:array}( ${2:size} )"
+        ],
+        "description": "Declarar un array de enteros"
+    },
+    "Variable String": {
+        "scope": "synthesisBasic",
+        "prefix": ["vs", "str ", "string "],
+        "body": [
+            "string ${1:name}$"
+        ],
+        "description": "Declarar variable string"
+    },
+    "Variable Integer2": {
+        "scope": "synthesisBasic",
+        "prefix": ["vi", "int ", "integer*2"],
+        "body": [
+            "INTEGER*2 ${1:name}"
+        ],
+        "description": "Declarar variable integer*2"
+    },
+    "Variable Integer4": {
+        "scope": "synthesisBasic",
+        "prefix": ["vi4", "int4", "integer*4"],
+        "body": [
+            "INTEGER*4 ${1:name}"
+        ],
+        "description": "Declarar variable integer*4"
+    },
+    "Variable Real": {
+        "scope": "synthesisBasic",
+        "prefix": ["vr", "real "],
+        "body": [
+            "real ${1:name}"
+        ],
+        "description": "Declarar variable real"
+    },
+    "Debug Logger": {
+        "scope": "synthesisBasic",
+        "prefix": ["dbg", "debug", "logd"],
+        "body": [
+            "call STSERR.cat.logger( DEBUG, LOG.${1:ROUT}, \"[${1:ROUT}] ${2:mensaje} [\" + str$(${3:var}) + \"]\" )"
+        ],
+        "description": "Logger de debug con categoría"
+    },
+    "Info Logger": {
+        "scope": "synthesisBasic",
+        "prefix": ["logi", "loginfo"],
+        "body": [
+            "call STSERR.cat.logger( INFO, LOG.${1:ROUT}, \"[${1:ROUT}] ${2:mensaje}\" )"
+        ],
+        "description": "Logger de información"
+    },
+    "Fatal Logger": {
+        "scope": "synthesisBasic",
+        "prefix": ["fatal", "logf", "logfatal"],
+        "body": [
+            "call STSERR.cat.logger( FATAL, LOG.${1:ROUT}, \"[${1:ROUT}] ${2:mensaje fatal}\" )"
+        ],
+        "description": "Logger de error fatal"
+    },
+    "Error Logger": {
+        "scope": "synthesisBasic",
+        "prefix": ["loge", "logerr", "logerror"],
+        "body": [
+            "call STSERR.cat.logger( ERROR.LEVEL, LOG.${1:ROUT}, \"[${1:ROUT}] ${2:error}\" )"
+        ],
+        "description": "Logger de error"
+    },
+    "Exit Sub": {
+        "scope": "synthesisBasic",
+        "prefix": ["xsub", "exs"],
+        "body": [
+            "exit sub"
+        ],
+        "description": "exit sub"
+    },
+    "Exit Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["xfunc", "exf"],
+        "body": [
+            "exit function"
+        ],
+        "description": "exit function"
+    },
+    "Resume": {
+        "scope": "synthesisBasic",
+        "prefix": ["res", "resume"],
+        "body": [
+            "resume ${1|exit.rtn,salir|}"
+        ],
+        "description": "resume exit.rtn"
+    },
+
+    "Null Check": {
+        "scope": "synthesisBasic",
+        "prefix": ["isnull", "chknull"],
+        "body": [
+            "if ${1:var}$ = NULL then begin",
+            "   ${2}",
+            "endif"
+        ],
+        "description": "Verificar si variable es NULL"
+    },
+    "Not Null Check": {
+        "scope": "synthesisBasic",
+        "prefix": ["notnull", "chknotnull"],
+        "body": [
+            "if ${1:var}$ <> NULL then begin",
+            "   ${2}",
+            "endif"
+        ],
+        "description": "Verificar si variable NO es NULL"
+    },
+    "String Pad Left": {
+        "scope": "synthesisBasic",
+        "prefix": ["padl", "pad0"],
+        "body": [
+            "?STSFUNC.pad0.str$(${1:value}, ${2:length})"
+        ],
+        "description": "STSFUNC.pad0.str$"
+    },
+    "String Pad Right": {
+        "scope": "synthesisBasic",
+        "prefix": ["padr", "padb"],
+        "body": [
+            "?STSFUNC.padB$(${1:value}, ${2:length})"
+        ],
+        "description": "STSFUNC.padB$"
+    },
+    "String Replace": {
+        "scope": "synthesisBasic",
+        "prefix": ["repl", "replace"],
+        "body": [
+            "?STSFUNC.replace$( ${1:source}, ${2:old}, ${3:new} )"
+        ],
+        "description": "STSFUNC.replace$"
+    },
+    "Get Dato Simple": {
+        "scope": "synthesisBasic",
+        "prefix": ["getdato", "getdat"],
+        "body": [
+            "?STSJSON.get.dato.simple$(\"${1:xpath}\", 0, ${2:20000} )"
+        ],
+        "description": "STSJSON.get.dato.simple$"
+    },
+    "Str Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["strf", "str$"],
+        "body": [
+            "str$(${1:value})"
+        ],
+        "description": "str$() function"
+    },
+    "Val Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["valf", "val("],
+        "body": [
+            "val(${1:str}$)"
+        ],
+        "description": "val() function"
+    },
+    "Len Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["lenf", "len("],
+        "body": [
+            "len(${1:str}$)"
+        ],
+        "description": "len() function"
+    },
+    "UCase Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["ucase", "upper"],
+        "body": [
+            "ucase$(${1:str}$)"
+        ],
+        "description": "ucase$() function"
+    },
+    "Left Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["left", "left$"],
+        "body": [
+            "left$( ${1:str}$, ${2:len} )"
+        ],
+        "description": "left$() function"
+    },
+    "Right Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["right", "right$"],
+        "body": [
+            "right$( ${1:str}$, ${2:len} )"
+        ],
+        "description": "right$() function"
+    },
+    "Mid Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["mid", "mid$"],
+        "body": [
+            "mid$( ${1:str}$, ${2:start}, ${3:len} )"
+        ],
+        "description": "mid$() function"
+    },
+    "Match Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["match", "match("],
+        "body": [
+            "match( ${1:str}$, \"${2:pattern}\" )"
+        ],
+        "description": "match() — busca pattern dentro de str$"
+    },
+    "Chr Function": {
+        "scope": "synthesisBasic",
+        "prefix": ["chr", "chr$"],
+        "body": [
+            "chr$(${1|10,13,34,9|})"
+        ],
+        "description": "chr$() function (10=LF, 13=CR, 34=quote, 9=tab)"
+    }
+}

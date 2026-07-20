@@ -1,0 +1,267 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Synthesis BASIC",
+  "scopeName": "source.synthesisBasic",
+  "fileTypes": ["bas", "j86", "BAS", "J86"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#preprocessor" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#types-decl" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#constants" },
+    { "include": "#io-session" },
+    { "include": "#operators" },
+    { "include": "#control-flow" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.exclamation.synthesisBasic",
+          "begin": "!",
+          "end": "$",
+          "patterns": [
+            { "include": "#todo" }
+          ]
+        },
+        {
+          "name": "comment.line.rem.synthesisBasic",
+          "begin": "\\b(REM|REMARK)\\b",
+          "end": "$",
+          "patterns": [
+            { "include": "#todo" }
+          ]
+        }
+      ]
+    },
+    "todo": {
+      "name": "keyword.other.todo",
+      "match": "\\b(TODO|FIXME|HACK|NOTE|BUG|XXX)\\b"
+    },
+    "preprocessor": {
+      "name": "meta.preprocessor.synthesisBasic",
+      "begin": "^\\s*(%)",
+      "end": "$",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.preprocessor.synthesisBasic" }
+      },
+      "patterns": [
+        {
+          "name": "keyword.control.preprocessor.include.synthesisBasic",
+          "match": "\\b(INCLUDE|include)\\b"
+        },
+        {
+          "name": "keyword.control.preprocessor.environ.synthesisBasic",
+          "match": "\\b(ENVIRON|environ)\\b"
+        },
+        {
+          "name": "keyword.control.preprocessor.conditional.synthesisBasic",
+          "match": "\\b(DEBUG|NOLIST|LIST|EJECT|PAGE)\\b"
+        },
+        {
+          "name": "string.unquoted.include-path.synthesisBasic",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\.(bas|j86|inc|BAS|J86|INC)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.synthesisBasic",
+      "match": "\"(?:\\\\.|[^\"\\\\])*\""
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.synthesisBasic",
+          "match": "\\b[0-9][0-9A-Fa-f]*H\\b"
+        },
+        {
+          "name": "constant.numeric.binary.synthesisBasic",
+          "match": "\\b[01]+B\\b"
+        },
+        {
+          "name": "constant.numeric.synthesisBasic",
+          "match": "\\b\\d+\\.?\\d*(?:[Ee][+-]?\\d+)?\\b|\\b\\.\\d+(?:[Ee][+-]?\\d+)?\\b"
+        }
+      ]
+    },
+    "types-decl": {
+      "patterns": [
+        {
+          "name": "storage.type.synthesisBasic",
+          "match": "\\b(INTEGER\\*[124]|INTEGER|REAL|STRING)\\b"
+        },
+        {
+          "name": "storage.modifier.synthesisBasic",
+          "match": "\\b(GLOBAL|LOCAL|STATIC|PUBLIC|PRIVATE|EXTERNAL|COMMON|RECURSIVE|SEGMENT)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.synthesisBasic",
+          "match": "\\b(CALL|GOTO|GOSUB|RETURN|RESUME|GO\\s+TO|GO\\s+SUB)\\b"
+        },
+        {
+          "name": "keyword.control.conditional.synthesisBasic",
+          "match": "\\b(IF|THEN|ELSE|ELSEIF|ENDIF|BEGIN|END)\\b"
+        },
+        {
+          "name": "keyword.control.loop.synthesisBasic",
+          "match": "\\b(FOR|NEXT|TO|STEP|WHILE|WEND|DO|LOOP|UNTIL)\\b"
+        },
+        {
+          "name": "keyword.control.sub.function.synthesisBasic",
+          "match": "\\b(END\\s+SUB|END\\s+FUNCTION|FEND|EXIT\\s+SUB|EXIT\\s+FUNCTION|END\\s+DEF|END\\s+FUNC)\\b"
+        },
+        {
+          "name": "entity.name.function.declaration.synthesisBasic",
+          "match": "^\\s*(?:PUBLIC\\s+|PRIVATE\\s+|STATIC\\s+|EXTERNAL\\s+|RECURSIVE\\s+)?(sub|function|def)\\s+"
+        },
+        {
+          "name": "keyword.other.statement.synthesisBasic",
+          "match": "\\b(ACCESS|ASSIGNKEY|BUFFSIZE|CHAIN|CHDIR|CLEARS|CLOSE|CREATE|DATA|DELETE|DELREC|DISABLE|ENABLE|FORM|FUNCTIONKEY|HOLD|INPUT|LET|LINK|LOAD|LOCATE|LOCKDEV|LPRINTER|MKDIR|ON|OPEN|OPTION|POINT|POKE|PRINT|PUT|PUTLONG|QUIESCE|RANDOMIZE|READ|RESTORE|RETRY|RMDIR|SERIAL|STOP|TCLOSE|UNLOCKDEV|USE|WAIT|WRITE|DIM|LOCK|UNLOCK|RENAME)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.synthesisBasic",
+          "match": "\\b(AND|OR|NOT|XOR|MOD|IMP|EQV|EQ|NE|LT|GT|LE|GE|IS)\\b"
+        },
+        {
+          "name": "keyword.other.file-type.synthesisBasic",
+          "match": "\\b(SEQUENTIAL|RANDOM|DIRECT|KEYED|POSFILE|APPEND|AUTOLOCK|AUTOUNLOCK|NOREAD|NOWRITE|READONLY|SHARED|NOSHARED|NODEL|PRIME|RECL)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.string.synthesisBasic",
+          "match": "\\b(CHR\\$|LEFT\\$|RIGHT\\$|MID\\$|STR\\$|UCASE\\$|LCASE\\$|TRIM\\$|LTRIM\\$|RTRIM\\$|STRING\\$|TRANSLATE\\$|PACK\\$|UNPACK\\$|SADD|LEN|MATCH|POS|ASC|VAL)\\b(?![\\w\\.\\$\\%])"
+        },
+        {
+          "name": "support.function.numeric.synthesisBasic",
+          "match": "\\b(ABS|INT|INT\\%|SGN|SQR|SIN|COS|TAN|ATN|LOG|EXP|RND|ROUND|FLOAT|PEEK|VARPTR|FRE|MFRE|SIZE|PTRRTN|SHIFT)\\b(?![\\w\\.\\$\\%])"
+        },
+        {
+          "name": "support.function.io.synthesisBasic",
+          "match": "\\b(CONCHAR\\%|CONSTAT\\%|EVENT\\%|GET|GETLONG|INKEY|TAB)\\b(?![\\w\\.\\$\\%])"
+        },
+        {
+          "name": "support.function.misc.synthesisBasic",
+          "match": "\\b(DATE\\$|TIME\\$|COMMAND\\$|ERR|ERRF\\%|ERRL|ERRN)\\b(?![\\w\\.\\$\\%])"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.synthesisBasic",
+          "match": "\\b(TRUE|FALSE|true|false|NULL|null|OK|ok|CANCEL|cancel|FALLA|falla)\\b"
+        },
+        {
+          "name": "constant.language.log-level.synthesisBasic",
+          "match": "\\b(DEBUG|INFO|ERROR\\.LEVEL|FATAL|WARN)\\b"
+        }
+      ]
+    },
+    "io-session": {
+      "name": "keyword.operator.io-session.synthesisBasic",
+      "match": "#(?=\\d)"
+    },
+    "operators": {
+      "name": "keyword.operator.synthesisBasic",
+      "match": "(\\+|\\-|\\*|\\/|\\^|\\<\\=|\\>\\=|\\<\\>|\\<|\\>|\\=|\\&)"
+    },
+    "control-flow": {
+      "patterns": [
+        {
+          "name": "meta.subroutine.synthesisBasic",
+          "begin": "^\\s*(PUBLIC\\s+|PRIVATE\\s+|STATIC\\s+)?sub\\s+([A-Za-z_\\?][A-Za-z0-9_\\.\\$\\%]*)",
+          "end": "^\\s*end\\s+sub\\b",
+          "beginCaptures": {
+            "2": { "name": "entity.name.function.subroutine.synthesisBasic" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            { "include": "#types-decl" },
+            { "include": "#keywords" },
+            { "include": "#functions" },
+            { "include": "#constants" },
+            { "include": "#io-session" },
+            { "include": "#operators" },
+            { "include": "#identifiers" }
+          ]
+        },
+        {
+          "name": "meta.function.synthesisBasic",
+          "begin": "^\\s*(PUBLIC\\s+|PRIVATE\\s+|RECURSIVE\\s+)?function\\s+([A-Za-z_\\?][A-Za-z0-9_\\.\\$\\%]*)",
+          "end": "^\\s*(fend|end\\s+function)\\b",
+          "beginCaptures": {
+            "2": { "name": "entity.name.function.synthesisBasic" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            { "include": "#types-decl" },
+            { "include": "#keywords" },
+            { "include": "#functions" },
+            { "include": "#constants" },
+            { "include": "#io-session" },
+            { "include": "#operators" },
+            { "include": "#identifiers" }
+          ]
+        },
+        {
+          "name": "meta.function.def.synthesisBasic",
+          "begin": "^\\s*def\\s+(\\??[A-Za-z_][A-Za-z0-9_\\.\\$\\%]*)",
+          "end": "^\\s*(fend|end\\s+def)\\b",
+          "beginCaptures": {
+            "1": { "name": "entity.name.function.def.synthesisBasic" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            { "include": "#types-decl" },
+            { "include": "#keywords" },
+            { "include": "#functions" },
+            { "include": "#constants" },
+            { "include": "#io-session" },
+            { "include": "#operators" },
+            { "include": "#identifiers" }
+          ]
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "entity.name.label.synthesisBasic",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_\\.]*:"
+        },
+        {
+          "name": "variable.other.suffix-dollar.synthesisBasic",
+          "match": "\\b[A-Za-z_\\?][A-Za-z0-9_\\.]*\\$\\b"
+        },
+        {
+          "name": "variable.other.suffix-percent.synthesisBasic",
+          "match": "\\b[A-Za-z_\\?][A-Za-z0-9_\\.]*\\%\\b"
+        },
+        {
+          "name": "variable.other.synthesisBasic",
+          "match": "\\b[A-Za-z_\\?][A-Za-z0-9_\\.]*\\b"
+        }
+      ]
+    }
+  }
+}

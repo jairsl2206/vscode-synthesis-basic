@@ -1,0 +1,10 @@
+.vscode/**
+.gitignore
+.git/**
+node_modules/**
+src/**
+tsconfig.json
+**/*.ts
+**/*.map
+.vscode-test/**
+CHANGELOG.md

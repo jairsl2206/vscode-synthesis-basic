@@ -1,0 +1,88 @@
+{
+  "name": "synthesis-basic",
+  "displayName": "Synthesis BASIC",
+  "description": "Language support for IBM 4680/4690 Synthesis BASIC — syntax highlighting, autocomplete, Go to Definition, references, hover, document symbols, and code snippets for POS terminal and controller development",
+  "version": "2.4.0",
+  "publisher": "napse",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/napse/vscode-synthesis-basic"
+  },
+  "bugs": {
+    "url": "https://github.com/napse/vscode-synthesis-basic/issues"
+  },
+  "homepage": "https://github.com/napse/vscode-synthesis-basic#readme",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "basic",
+    "synthesis",
+    "ibm",
+    "4690",
+    "4680",
+    "pos",
+    "point of sale",
+    "terminal",
+    "controller",
+    "toshiba"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:synthesisBasic"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "synthesisBasic",
+        "aliases": [
+          "Synthesis BASIC",
+          "synthesisBasic"
+        ],
+        "extensions": [
+          ".bas",
+          ".j86",
+          ".BAS",
+          ".J86"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "synthesisBasic",
+        "scopeName": "source.synthesisBasic",
+        "path": "./syntaxes/synthesis-basic.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "synthesisBasic",
+        "path": "./snippets/synthesis-basic.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "synthesisBasic.indexWorkspace",
+        "title": "Synthesis BASIC: Re-index workspace symbols",
+        "category": "Synthesis BASIC"
+      },
+      {
+        "command": "synthesisBasic.goToDefinition",
+        "title": "Synthesis BASIC: Go to Definition",
+        "category": "Synthesis BASIC"
+      },
+      {
+        "command": "synthesisBasic.findReferences",
+        "title": "Synthesis BASIC: Find All References",
+        "category": "Synthesis BASIC"
+      }
+    ]
+  }
+}

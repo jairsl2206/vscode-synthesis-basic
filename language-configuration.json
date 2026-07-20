@@ -1,0 +1,38 @@
+{
+  "comments": {
+    "lineComment": "!",
+    "blockComment": ["", ""]
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*(sub|function|def|if\\b.*\\bthen\\b.*\\bbegin|while|for)\\b",
+      "action": { "indent": "indent" }
+    },
+    {
+      "beforeText": "^\\s*(end sub|fend|endif|wend|next|end\\s+function|end\\s+def)\\b",
+      "action": { "indent": "outdent" }
+    }
+  ],
+  "brackets": [
+    ["(", ")"],
+    ["[", "]"]
+  ],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"" },
+    { "open": "[", "close": "]" }
+  ],
+  "surroundingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"" },
+    { "open": "[", "close": "]" }
+  ],
+  "bracketAutoClosing": true,
+  "folding": {
+    "markers": {
+      "start": "^\\s*(sub\\b|function\\b|def\\b|if\\s+.*\\bbegin\\b|while\\b|for\\b)",
+      "end": "^\\s*(end\\s+sub\\b|fend\\b|end\\s+function\\b|endif\\b|wend\\b|next\\b)"
+    }
+  },
+  "wordPattern": "(-?\\d*\\.?\\d[\\w.$?]*)|([\\w.$?%]+[%$]?)"
+}
